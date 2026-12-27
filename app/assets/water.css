@@ -1,0 +1,72 @@
+.water-card, .water-detail {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  min-width: 0;
+}
+.water-head h2, .water-head h3, .water-detail h3, .water-detail p { margin: 0; }
+.water-head .eyebrow { margin-bottom: 4px; }
+.water-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 16px;
+  padding: 12px 0;
+  background: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.water-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.water-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 5px;
+}
+.water-item + .water-item { border-left: 1px solid var(--line); }
+.water-label, .water-time, .water-empty, .water-note {
+  font-size: .8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.water-value { font-size: 1.18rem; line-height: 1.22; letter-spacing: -.025em; }
+.water-value small {
+  font-size: .77rem;
+  letter-spacing: normal;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.water-empty { margin: auto 0; }
+.water-risk {
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid currentColor;
+}
+.water-note { font-size: .88rem; }
+.water-tools, .water-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.water-tools button, .water-actions button { min-height: 48px; width: auto; }
+.water-actions button { flex: 1 1 8rem; }
+.water-tools button { padding-inline: 8px; }
+.water-detail .water-divider { padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 360px) {
+  .water-grid { grid-template-columns: 1fr; padding: 4px 12px; }
+  .water-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    text-align: right;
+    padding: 9px 0;
+  }
+  .water-label { text-align: left; }
+  .water-item + .water-item { border-left: none; border-top: 1px solid var(--line); }
+  .water-time, .water-risk { grid-column: 1 / -1; }
+}
