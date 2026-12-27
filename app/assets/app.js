@@ -79,9 +79,10 @@
    ${btn(action,planned?'Na vodě':'Nový plán',planned?'compass':'plus','primary')}</div></div>
    ${planned||state.planUndo?.length?Plan.list(ctx):''}
    <div class="short">${btn('nav-map','Mapa a místa','map','')}${btn('pack','Bez připojení','download','')}</div>
+   ${ctx.atlas?btn('ohre','Ohře · místa a půdorysy','map','secondary'):''}
    ${Water.card(ctx,selectedStation(cur))}
    ${btn('checklist','Před odjezdem','list')}
-   <div class="foot">Testovací verze 0.1.0 · Údaje neurčují sjízdnost.</div></div>`
+   <div class="foot">Testovací verze 0.2.0 · Údaje neurčují sjízdnost.</div></div>`
  }
  function time(ms){
     const sec=Math.max(0,Math.floor(ms/1000))
@@ -138,7 +139,7 @@
    ${btn('buzz','Vibrace · '+(state.buzz?'zapnuto':'vypnuto'))}${btn('beep','Zvuk · '+(state.beep?'zapnuto':'vypnuto'))}
    ${btn('sample','Vyzkoušet zprávu','info','ghost')}
    <h3 class="line">Správa dat</h3>${btn('pack','Stažené podklady','download')}${btn('sources','Zdroje a licence','book')}
-   <p class="muted">Vodní cesty · Android 0.1.0 · Testovací verze bez přihlášení. Plán ani deník se neposílají na server.</p></div>`,'settings')
+   <p class="muted">Vodní cesty · Android 0.2.0 · Testovací verze bez přihlášení. Plán ani deník se neposílají na server.</p></div>`,'settings')
  }
  function sources(){
    sheet('Zdroje a licence',`<div class="stack">
@@ -146,7 +147,12 @@
    ${btn('source-hydro','ČHMÚ · hydrologie','wave')}
    <h3>ČÚZK, ${esc(ctx.geo.year)}</h3><p>${esc(ctx.geo.source)}. Oddělené výřezy os vodních toků. Mezery nejsou doplněny. Osy nepotvrzují trasu ani přístup. Mapové dlaždice OSM se nepoužívají.</p>
    ${btn('source-geo','Metadata distribuce ČÚZK','map')}
-   <p>Oba zdroje poskytují vybraná data pod licencí CC BY 4.0. Licence kódu aplikace není zvolena.</p>
+   <p>ČHMÚ a uvedená data ČÚZK · CC BY 4.0. Licence kódu aplikace není zvolena.</p>
+   ${ctx.atlas?`<h3>Ohře · místní evidence</h3>
+   <p>© AOPK ČR, ČÚZK a ČHMÚ · CC BY 4.0. Výběr, zaokrouhlení, přiřazení katastrů RÚIAN a adres AD, průsečíky a výřezy linie toku, objektů a břehů. Další odkazy a licence jsou u jednotlivých míst. Fotografie jsou archivní, podmínky jsou u každé zvlášť.</p>
+   <h3>© OpenStreetMap contributors</h3>
+   <p>Samostatná databáze OSM pod ODbL 1.0 · Geofabrik, ${esc(ctx.osm.snapshot.slice(0,10))}. Výběr z regionů, průsečíky a členění na úseky. Tyto záznamy se s evidencí mohou překrývat. Data nejsou potvrzením provozu, sjízdnosti ani přístupu.</p><small>Odkazy na vodácké průvodce vedou na jejich vlastní stránky. Jejich mapky ani databáze nejsou v aplikaci.</small>
+   ${ctx.atlas.sources.map(([t,url])=>btn('source-ohre-'+ctx.links.indexOf(url),esc(t)+' ↗')).join('')}` :''}
    ${btn('source-cc','Creative Commons BY 4.0','book')}
    <small>Odkazy otevře externí prohlížeč. Měření ani poloha nejsou podkladem pro rozhodnutí o bezpečnosti plavby.</small></div>`,'sources')
  }
@@ -164,6 +170,7 @@
    ${btn('refresh-all',ctx.loading.size?'Stahuji · zbývá '+ctx.loading.size:'Stáhnout všechna měření','download','primary',ctx.loading.size>0||!ctx.online)}
    <small>Starší odpověď nenahradí novější měření. Při výpadku zůstane poslední uložená kopie. Stáří se vždy počítá od měření.</small>
    <h3>ČÚZK · ${ctx.geo.lines.length} linií</h3><p class="muted">Mapové výřezy obou řek jsou součástí instalace. Nejde o spojitou trasu.</p>
+   ${ctx.atlas?`<h3>Ohře · offline</h3><p>${ctx.atlas.rows.length} karet v evidenci, ${ctx.osmRows.length} samostatných záznamů OSM. Součástí instalace jsou půdorysy i ${Object.keys(ctx.atlas.photos).length} archivních fotografií. Odkazy vyžadují internet.</p>`:''}
    <h3>Plán a deník</h3><p class="muted">V tomto telefonu. Při odinstalování se místní obsah odstraní.</p>
    ${btn('sources','Zdroje a licence','info')}
    <h3>ČHMÚ · poslední stažení</h3>
@@ -174,7 +181,7 @@
    if(modal==='station')sheet('Měřicí profil',Water.detail(ctx,byId(selected)),'station')
    if(modal==='pack')pack()
    if(modal==='station'||modal==='pack')el('sheet').scrollTop=scroll
-   if(tab==='map'||tab==='plan')render()
+   if(tab==='map'&&!PilotMap.inAtlas(ctx)||tab==='plan')render()
  }
  function refresh(ids){
    if(ctx.loading.size){toast('Aktualizace už probíhá.');return}
@@ -202,6 +209,11 @@
    if(a.startsWith('nav-'))return navigate(a.slice(4))
    if(a.startsWith('j-'))return Journal.click(a,ctx)
    if(a.startsWith('p-'))return Plan.click(a,ctx)
+   if(a==='ohre'){
+     navigate('map');handle('m-area-ohre');return
+   }
+   if(a==='a-live'){PilotMap.change('m-live');render();return}
+   if(a.startsWith('a-'))return Atlas.click(ctx,a)
    if(a.startsWith('m-')){
       PilotMap.change(a)
       if(a.startsWith('m-area-')){
@@ -287,6 +299,15 @@
       if(!response.ok)throw Error('Chybí místní data')
       return response.json()
    }))
+   if(window.Atlas){
+     try{
+       const read=async n=>(await fetch(n+'.json')).json()
+       const [atlas,osm,links]=await Promise.all(['atlas','osm','links'].map(read))
+       if(!Array.isArray(atlas?.rows)||atlas.parts?.length!==16||!atlas.plans||!atlas.photos||
+           !Array.isArray(links)||!Array.isArray(osm?.rows)||osm.lines?.length!==16)throw Error()
+       Object.assign(ctx,{atlas,osm,links,osmRows:Atlas.osmRows(osm)})
+     }catch(e){toast('Podklady Ohře se neotevřely. Plán, měření a deník zůstávají dostupné.')}
+   }
    ctx.stations=Core.catalogue(stations)
    ctx.raw=raw;ctx.geo=geo;ctx.online=Device.online()
    try {

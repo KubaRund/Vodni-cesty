@@ -1,0 +1,31 @@
+.atlas{gap:10px}
+.atlas .hot{background:var(--warn-bg);color:var(--warning);font-size:.84rem;min-height:42px;padding:8px 12px}
+.atlas select{padding:9px 10px;font-size:.93rem;min-height:46px;font-weight:650}
+.choice{display:grid;grid-template-columns:1.55fr .68fr .8fr;gap:3px;padding:4px;border-radius:20px;background:var(--soft)}
+.choice button{padding:6px;min-height:40px;font-size:.83rem;color:var(--accent)}
+.choice .picked{background:var(--accent);color:var(--card)}
+.atlas #geo{height:clamp(195px,31vh,340px)}
+.atlas .attrib{font-size:.68rem}
+.a-query{display:grid;gap:6px;grid-template-columns:minmax(0,1fr) 86px}
+.a-query input{min-width:0}
+.a-pages{display:flex;align-items:center;gap:6px}
+.a-pages b{flex:1}
+.a-pages button{padding:3px;font-size:1.65rem;min-width:44px;min-height:44px}
+.atlas .maplist{padding-top:2px}
+.atlas .maplist .muted{padding:15px 0}
+.atlas-detail .eyebrow{margin-bottom:6px}
+.atlas-detail .card{padding:14px;gap:8px}
+.atlas-detail small{display:block}
+.fold{border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 12px;min-width:0}
+.fold[open]{padding-bottom:10px}
+.fold summary{padding:16px 3px;color:var(--accent);font-weight:720;cursor:pointer}
+.fold img{display:block;width:100%;height:auto;border-radius:13px;margin:12px 0}
+.fold small{margin:8px 0}
+.fold canvas{height:220px;border-radius:14px;background:var(--land);touch-action:auto}
+.linkOut{text-decoration:underline;text-underline-offset:3px;font-size:.91rem;min-height:45px;padding:8px 12px}
+.mapkey{font-size:.82rem;font-weight:560}
+.mapkey b{color:#ad421d}
+.mapkey strong{color:#00789c}
+.dark .mapkey b{color:#ffc487}
+.dark .mapkey strong{color:#62cbe9}
+@media(max-width:350px){.choice button{font-size:.73rem}.atlas .attrib{font-size:.59rem}.atlas h2{font-size:1.05rem}}
