@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Vodní cesty</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="water.css">
+  <link rel="stylesheet" href="plan.css">
+</head>
+<body>
+  <div id="shell">
+    <header id="head"></header>
+    <main id="main"><h1>Vodní cesty</h1><p>Otevírám místní podklady…</p></main>
+    <nav id="nav" aria-label="Hlavní navigace"></nav>
+  </div>
+  <div id="overlay" hidden>
+    <div role="status" id="sheetStatus" hidden></div>
+    <section role="dialog" aria-modal="true" aria-labelledby="modalName" id="sheet"></section>
+  </div>
+  <div role="status" id="toast" hidden></div>
+  <script src="hydro.js"></script><script src="core.js"></script><script src="map.js"></script>
+  <script src="plan.js"></script><script src="journal.js"></script><script src="water.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

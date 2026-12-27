@@ -1,0 +1,14 @@
+/.local/
+/out/
+/Library/
+/prace/
+*.keystore
+*.jks
+*.apk
+*.idsig
+*.class
+*.dex
+*.pyc
+__pycache__/
+.env
+local.properties

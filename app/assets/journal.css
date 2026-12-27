@@ -1,0 +1,85 @@
+.j-page, .j-form, .j-record {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.j-page > *, .j-form > *, .j-pair > * { min-width: 0; }
+.j-page h1, .j-page h2, .j-form h3 { margin: 0; }
+.j-page .chips { flex-wrap: wrap; }
+.j-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.j-summary {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.j-summary .j-pair {
+  font-size: .88rem;
+  margin-bottom: 12px;
+}
+.j-summary .j-pair strong {
+  display: block;
+  font-size: 1.18rem;
+  margin-top: 6px;
+  line-height: 1.25;
+}
+.j-summary .j-pair strong.num { font-size: 1.65rem; }
+.j-summary small { font-size: .8rem; font-weight: normal; }
+.j-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255,255,255,.25);
+  font-size: .91rem;
+}
+.j-row b { text-align: right; }
+.j-row:last-child { padding-bottom: 0; }
+.j-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.j-tools button, .j-page .between button { width: auto; }
+.j-record h3, .j-record p { margin: 6px 0; }
+.j-note { white-space: pre-wrap; }
+.j-form .field textarea, .j-form .field input {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+.j-form .field textarea {
+  font-family: inherit;
+  padding: 12px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  resize: vertical;
+}
+.j-check {
+  display: grid;
+  grid-template-columns: 22px minmax(0,1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+}
+.j-check input[type=checkbox] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+#j-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 12px;
+  font-size: .85rem;
+  border-radius: 12px;
+  background: var(--soft);
+}
