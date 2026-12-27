@@ -1,0 +1,31 @@
+# Archivní fotografie Ohře v pilotu 0.2.0
+
+V aplikaci otevři **Mapa → Ohře**, zvol druh s fotografií a rozbal fotku v detailu místa. Datum u snímku označuje pořízení podle autora. Všech 19 zmenšených náhledů z Wikimedia Commons je v místním APK. Prohlížení nepotřebuje připojení. Odkazy na originály a licenční podmínky potřebují internet. Do veřejné větve jsme soubory fotografií nezařadili.
+
+Žádný snímek nepotvrzuje současný stav, průjezd nebo možnost přistání. U nádrží snímek může zachycovat vodní plochu, bez detailu hráze. Při kontrole 27. prosince 2026 jsme porovnávali popis, vyobrazení a identitu místa. Pokud chybí podklady k ověření, fotografie se nezobrazí. Zdrojové odkazy níže vedou k názvu díla, autorovi a dalším údajům.
+
+| Úsek | Karta v evidenci | Fotografie a originál | Datum | Autor | Licence |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Pramen Ohře · Egerquelle | [Pramen Ohře ve Smrčinách](https://commons.wikimedia.org/wiki/File:Pramen_Oh%C5%99e_%282%29.jpg) | 2017-05-01 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 03 | Hráz VD Skalka | [Skalka · vodní plocha nádrže](https://commons.wikimedia.org/wiki/File:Vodn%C3%AD_n%C3%A1dr%C5%BE_Skalka_%281%29.jpg) | 2016-06-21 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 04 | Stupeň nebo jez · Cheb · km 236,419 | [Cheb · Hradební jez v popředí](https://commons.wikimedia.org/wiki/File:Oh%C5%99e_v_Chebu_%284%29.jpg) | 2017-06-01 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 04 | Ottův jez · Stupeň nebo jez · Cheb · km 235,081 | [Cheb · Ottův jez s lávkou](https://commons.wikimedia.org/wiki/File:Oh%C5%99e_v_Chebu_%281%29.jpg) | 2017-06-01 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 05 | Stupeň nebo jez · Tisová u Sokolova | [Černý Mlýn · pohled na jez v zimě](https://commons.wikimedia.org/wiki/File:Oh%C5%99e_%C4%8Cern%C3%BD_ml%C3%BDn_jez.jpg) | 2015-02-04 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 05 | Nízký stupeň nebo práh · Šabina | [Šabina · stupeň na Ohři v zimě](https://commons.wikimedia.org/wiki/File:Oh%C5%99e_v_%C5%A0abin%C4%9B_jez_v_lednu_2019.jpg) | 2019-01-31 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 06 | Stupeň nebo jez · Sokolov | [Sokolov · jez směrem ke Královskému Poříčí](https://commons.wikimedia.org/wiki/File:Jez_na_Oh%C5%99i_u_Kr%C3%A1lovsk%C3%A9ho_Po%C5%99%C3%AD%C4%8D%C3%AD_duben_2022_%284%29.jpg) | 2022-04-02 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 06 | Královské Poříčí · kemp Baron | [Královské Poříčí · zázemí kempu Baron](https://commons.wikimedia.org/wiki/File:Oh%C5%99e_in_Kr%C3%A1lovsk%C3%A9_Po%C5%99%C3%AD%C4%8D%C3%AD_vod%C3%A1ck%C3%BD_kemp_baron_srpen_2026_%282%29.jpg) | 2026-08-14 | Lubor Ferenc | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| 07 | Loket · dolní jez | [Loket · dolní jez](https://commons.wikimedia.org/wiki/File:Oh%C5%99e_v_Lokti_doln%C3%AD_jez_z%C3%A1%C5%99%C3%AD_2026_%281%29.jpg) | 2026-09-18 | Lubor Ferenc | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| 07 | Loket · horní jez | [Loket · pohled na horní jez z výšky](https://commons.wikimedia.org/wiki/File:Loket_horn%C3%AD_jez_na_Oh%C5%99i_duben_2025.jpg) | 2025-04-21 | Lubor Ferenc | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| 07 | Loket · Maskáč | [Loket · zázemí vodáckého tábořiště](https://commons.wikimedia.org/wiki/File:Loket_vod%C3%A1ck%C3%A9_t%C3%A1bo%C5%99i%C5%A1t%C4%9B_prosinec_2026.jpg) | 2026-12-01 | Lubor Ferenc | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| 08 | Tuhnický jez · Stupeň nebo jez · Tuhnice | [Karlovy Vary · Tuhnický jez](https://commons.wikimedia.org/wiki/File:Oh%C5%99e_Tuhnick%C3%BD_jez_%282%29.jpg) | 2017-08-09 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 08 | Chebský most · Most · Karlovy Vary · km 171,985 | [Karlovy Vary · Chebský most přes Ohři](https://commons.wikimedia.org/wiki/File:Chebsk%C3%BD_most_v_K._Varech_%283%29.jpg) | 2017-06-05 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 08 | Soutok · Teplá | [Karlovy Vary · soutok Teplé s Ohří](https://commons.wikimedia.org/wiki/File:Oh%C5%99e_v_Karlov%C3%BDch_Varech_na_soutoku_s_Teplou_listopad_2021_%281%29.jpg) | 2021-11-02 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 09 | Radošov · krytý most | [Radošov · krytý most](https://commons.wikimedia.org/wiki/File:Rado%C5%A1ovsk%C3%BD_most.jpg) | 2010-07-30 | Jana Maxerová | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| 12 | Hráz VD Nechranice | [Nechranice · pohled od hráze na nádrž](https://commons.wikimedia.org/wiki/File:Nechranick%C3%A1_p%C5%99ehrada.jpg) | 2015-06-03 | Bambitka | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 14 | Nízký stupeň nebo práh · Louny | [Louny · stupeň u Jiráskových mlýnů](https://commons.wikimedia.org/wiki/File:Louny_jez_na_Oh%C5%99i_%282%29.jpg) | 2017-07-06 | Lubor Ferenc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 16 | Ústí Ohře do Labe | [Litoměřice · soutok Ohře a Labe](https://commons.wikimedia.org/wiki/File:Soutok_Labe_a_Oh%C5%99e.jpg) | 2021-05-11 | Vlach Pavel | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| 16 | Tyršův most | [Litoměřice · Tyršův most u soutoku, pohled na část nad Labem](https://commons.wikimedia.org/wiki/File:Litom%C4%9B%C5%99ice,_Tyr%C5%A1%C5%AFv_most_01.jpg) | 2023-07-29 | Czeva | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+
+## Jak číst půdorys
+
+V [přehledu pokrytí](ohre.md) uvádíme samostatně půdorysy odvozené z [ČÚZK](ohre-geo.md) a z [OpenStreetMap](../data/osm/README.md). Podklady z prosince 2026 nezaručují shodné datum zaměření všech prvků. Každý výřez ukazuje jen dostupné linie příslušného zdroje, sever nahoře a orientační měřítko. Zvýraznění rozlišuje mapovaný objekt, ne průjezd. Bez doložené geometrie není náhradní kresba. Komerční plánky jezů ani cizí fotografie bez doloženého svolení nejsou součástí výběru.

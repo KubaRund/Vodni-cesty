@@ -1,8 +1,14 @@
 # Vodní cesty
 
-**Testovací verze 0.1.0 pro Android · Ohře a Vltava**
+**Testovací verze 0.2.0 pro Android · Ohře a Vltava**
 
 Vodní cesty spojují plán po etapách, ruční aktualizaci údajů o vodě a soukromý deník. Fungují bez účtu. **Pilot neurčuje sjízdnost ani bezpečnost plavby.** Linie v mapě mají mezery, stanice nejsou ověřená místa nástupu a aplikace nezná bezpečné průjezdy překážkami.
+
+## Co přibylo na Ohři
+
+V **Mapě** vyber **Ohři**. Vrstvy **Evidence a místa** a **OSM** pokrývají 16 oblastí od Egerquelle po Labe. Celou osu včetně Bavorska uvidíš ve vrstvě OSM. V evidenci zkus vyhledat `187,742` a otevři horní jez v Lokti. V detailu rozbal půdorys a archivní fotografii. Mapy, seznam, půdorysy, archivní snímky a poslední uložené hodnoty jsou dostupné offline. Aktualizace a webové zdroje potřebují internet.
+
+V předaném APK má evidence 345 karet a samostatná databáze OSM 983 záznamů. Místa se mohou opakovat. Úplná osa toku neznamená úplný seznam překážek a služeb. [Přehled úseků, počtů a mezer](docs/ohre.md), [fotografie a autoři](docs/ohre-media.md) a [ověření aktualizace](docs/overeni-0.2.0.md) popisují přesný rozsah.
 
 ## První vyzkoušení
 
@@ -24,19 +30,27 @@ Plán, deník i stažená měření jsou v místním úložišti aplikace. Odins
 
 Aplikace používá systémový WebView a místní HTML, CSS a JavaScript. Vyžaduje Android 8 (API 26) nebo novější s aktuálním WebView. Ověřená konfigurace je Android 15 (API 35). Pro sestavení nastav `JAVA_HOME` na JDK 17 a `ANDROID_HOME` na Android SDK s platformou 35 a Build Tools 35.0.0. Na počítači použij Python 3.12 a pro testy také Node.js 22 nebo novější.
 
-Z kořene repozitáře spusť následující příkazy. První dva potřebují přístup ke službám ČHMÚ a ČÚZK. Výběr i počet dostupných hodnot se mohou při dalším sestavení změnit.
+Veřejná větev umožňuje sestavení se základními podklady. Pro zpracování pasportu přidej do prostředí Pythonu balíčky `pyproj` a `pyshp`. Z kořene repozitáře připrav podklady z ČHMÚ a ČÚZK. Síťové služby se mohou změnit, při změně kontrolních otisků je nutné znovu ověřit výběr.
 
 ```sh
 python -X utf8 tools/hydrology.py
 python -X utf8 tools/geometry.py
-python -X utf8 tools/build.py
+python -X utf8 tools/ohre_geo.py
+```
+
+Doplň archivy, metadata a výstup příkazu `tools/ohre_water.py` podle [návodu k překážkám a měření](docs/ohre-km.md). [Samostatná databáze OSM](data/osm/README.md) už je ve větvi. Pokračuj sestavením a kontrolou.
+
+```sh
+python -X utf8 tools/build.py --core
 node --test tests/*.test.js
 python -X utf8 -m unittest discover -s tests -p "test*.py"
 python -X utf8 tests/check_apk.py
 ```
 
-Sestavení vytvoří místní testovací klíč, podepíše APK, ověří podpis, zarovnání i obsah a uloží `out/Vodni-cesty-0.1.0.apk` a kontrolní součet SHA-256. Složky `.local` a `out` nepublikuj. Obsahují mimo jiné stažená data a soukromé soubory pro podpis. Pro aktualizaci již nainstalovaného pilotu zachovej původní podpisový klíč.
+Výběr `--core` vynechává místní balíček 69 karet služeb a 19 fotografií. Plný příkaz bez přepínače potřebuje také zkontrolované místní soubory v `.local/ohre-places.json`, `.local/media` a `.local/extra-media`. Základní sestavení proto nemá stejný obsah ani otisk jako předaný APK.
+
+Sestavení vytvoří místní testovací klíč, podepíše APK, ověří podpis, zarovnání i obsah a uloží `out/Vodni-cesty-0.2.0.apk` a kontrolní součet SHA-256. Složky `.local` a `out` nepublikuj. Obsahují mimo jiné stažená data a soukromé soubory pro podpis. Pro aktualizaci již nainstalovaného pilotu zachovej původní podpisový klíč.
 
 ## Licence
 
-Licence vlastního kódu ani dokumentace zatím nebyla zvolena. Repozitář obsahuje vlastní zdrojové soubory, testy a dokumentaci. Místní balíček používá výběry dat [ČHMÚ](https://www.chmi.cz/o-chmu/produkty-a-sluzby/data-a-vyhodnoceni) a [ČÚZK, INSPIRE HY_P](https://atom.cuzk.cz/api/responses/CZ-00025712-CUZK_HY-P.jsonld) pod [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Informace o autorství a úpravách jsou u podkladů v aplikaci a v dokumentaci.
+Licence vlastního kódu ani dokumentace zatím nebyla zvolena. Samostatná databáze [© OpenStreetMap contributors](data/osm/README.md) má licenci ODbL 1.0. [Registr překážek](docs/ohre-km.md), [turistické služby](docs/ohre-mista.md) a [fotografie](docs/ohre-media.md) mají samostatně popsaný původ a podmínky. Místní balíček používá výběry dat [ČHMÚ](https://www.chmi.cz/o-chmu/produkty-a-sluzby/data-a-vyhodnoceni) a [ČÚZK, INSPIRE HY_P](https://atom.cuzk.cz/api/responses/CZ-00025712-CUZK_HY-P.jsonld) pod [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Informace o autorství a úpravách jsou u podkladů v aplikaci a v dokumentaci.

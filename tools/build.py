@@ -28,9 +28,20 @@ with tempfile.TemporaryDirectory(dir=local) as t:
     assets=temp/'assets'
     assets.mkdir()
     for name in ['index.html','ui.css','journal.css','plan.css','water.css','hydro.js','water.js',
-                 'plan.js','journal.js','core.js','app.js','map.js']:
+                 'plan.js','journal.js','core.js','app.js','map.js','atlas.js','atlas.css']:
         shutil.copyfile(BASE/'app/assets'/name,assets/name)
-    for name in ['water.json','stations.json','geometry.json']:
+    from ohre_catalog import assemble, RESULT, OSM
+    assemble('--core' in sys.argv)
+    for name in ['atlas.json','links.json']:
+        shutil.copyfile(RESULT/name,assets/name)
+    atlas=json.loads((RESULT/'atlas.json').read_bytes())
+    for pic in atlas['photos'].values():
+        path=Path(pic['file'])
+        if path.name!=pic['file'] or path.suffix!='.jpg':raise ValueError('photo path')
+        shutil.copyfile(RESULT/path,assets/path)
+    shutil.copyfile(OSM,assets/'osm.json')
+    shutil.copyfile(local/'geometry2.json',assets/'geometry.json')
+    for name in ['water.json','stations.json']:
         data=json.loads((local/name).read_bytes())
         if not data:raise ValueError(name)
         shutil.copyfile(local/name,assets/name)
@@ -50,7 +61,7 @@ with tempfile.TemporaryDirectory(dir=local) as t:
         if not pw.exists():pw.write_text(secrets.token_urlsafe(36),encoding='ascii')
         run(java('keytool'),'-genkeypair','-keystore',key,'-storetype','PKCS12','-alias','pilot',
             '-storepass:file',pw,'-keyalg','RSA','-keysize','3072','-validity','3650','-dname','CN=Vodni cesty test')
-    apk=temp/'Vodni-cesty-0.1.0.apk'
+    apk=temp/'Vodni-cesty-0.2.0.apk'
     signer('sign','--ks',key,'--ks-key-alias','pilot','--ks-pass','file:'+str(pw.relative_to(BASE)),
            '--v4-signing-enabled','false','--out',apk,temp/'aligned.apk')
     signer('verify','--verbose','--print-certs',apk)

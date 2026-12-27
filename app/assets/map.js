@@ -5,8 +5,11 @@
  function paths(lines,river,project) {
    return lines.filter(l=>l.river===river).map(l=>l.points.map(([lon,lat])=>project({lon,lat})))
  }
+ let live=false
  let zoom=1, panX=0,panY=0,key='jih',metric='', repaint=()=>{}
  function change(action) {
+   if(action==='m-area-ohre')live=false
+   if(action==='m-live')live=true
    if(action==='m-plus')zoom=Math.min(32,zoom*1.6)
    else if(action==='m-minus')zoom=Math.max(1,zoom/1.6)
    else if(action.startsWith('m-filter-'))metric=action.slice(9)
@@ -21,6 +24,7 @@
    if(area!==key){change('m-area-'+area);metric=''}
  }
  const val=s=>s?Water.formatValue(s.value):'—'
+ function inAtlas(ctx){return key==='ohre'&&!live&&!!ctx.atlas}
  function render(ctx) {
    const {stations,esc,icon,state}=ctx
    const rows=region(stations,key)
@@ -30,7 +34,7 @@
    return `<section class="stack"><div class="row between"><h1>Mapa</h1>
    <button class="ghost" data-action="sources">${icon('info')} Zdroje</button></div>
    <div class="chips areas">${[['jih','Vltava · jih'],['sever','Vltava · sever'],['ohre','Ohře']].map(([k,t])=>selector('area',k,t,k===key)).join('')}</div>
-   <div id="geo"><canvas id="rivers" role="img" aria-label="Osy toků a číslované profily. Stejná místa jsou v seznamu níže."></canvas>
+   ${inAtlas(ctx)?Atlas.render(ctx)+'</section>':(key==='ohre'&&ctx.atlas?'<button class="secondary" data-action="m-area-ohre">Zpět na místa Ohře</button>':'')+`<div id="geo"><canvas id="rivers" role="img" aria-label="Osy toků a číslované profily. Stejná místa jsou v seznamu níže."></canvas>
     <div class="zoom"><button data-action="m-plus" aria-label="Přiblížit">+</button><button data-action="m-minus" aria-label="Oddálit">−</button><button data-action="m-home" aria-label="Celá oblast">${icon('compass')}</button></div>
     <span class="north">↑ S</span><button data-action="sources" class="attrib">ČÚZK, ${esc(ctx.geo.year)} · ČHMÚ · CC BY 4.0</button>
    </div>
@@ -41,9 +45,10 @@
      const x=read(s)[metric||'H']
      const time=x?new Date(x.time).toLocaleString('cs-CZ',{timeZone:'Europe/Prague',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):''
      return `<button data-action="station-${s.id}" class="station"><span class="badge ${s.id===state.station?'chosen':''}">${rows.indexOf(s)+1}</span><span class="grow">${esc(s.name)}<small>${x?(x.stale?'Staré · ':'')+(x.affected?'Ovlivněné · ':'')+time:'Nedostupné'}</small></span><b>${x?val(x)+' '+({Q:'m³/s',TH:'°C'}[metric]||'cm'):'—'}</b>${icon('arrow')}</button>`
-   }).join('') || '<p>Pro tento filtr nejsou dostupná měření.</p>'}</div></section>`
+   }).join('') || '<p>Pro tento filtr nejsou dostupná měření.</p>'}</div></section>`}`
  }
  function mount(ctx) {
+   if(inAtlas(ctx))return Atlas.mount(ctx)
    const c=document.getElementById('rivers')
    if(!c)return
    const rows=region(ctx.stations,key), active=measured(rows,metric,s=>Hydro.read(ctx.raw[s.id],s.id))
@@ -95,7 +100,7 @@
      if(point)ctx.station(point.id)
    }
  }
- const api={region,measured,paths,render,mount,change,focus}
+ const api={inAtlas,region,measured,paths,render,mount,change,focus}
  if(typeof module==='object')module.exports=api
  else {window.PilotMap=api;window.addEventListener('resize',()=>repaint())}
 })()

@@ -5,7 +5,7 @@ const id='0-203-1-123456'
 const station={id,name:'Výběr',profile:'300000',river:'Vltava',lat:49,lon:14}
 const now=new Date(Date.now()-120*60000).toISOString().replace(/\.\d+Z$/,'Z')
 const raw={objList:[{objID:id,tsList:[{tsConID:'H',unit:'CM',tsData:[{value:12,dt:now,affected:0}]}]}]}
-function launch(db) {
+function launch(db,withAtlas=false) {
  const elements=new Map()
  const el=k=>{
    if(!elements.has(k)) elements.set(k,{hidden:k==='overlay',innerHTML:'',scrollTop:0,addEventListener(){},setAttribute(){},removeAttribute(){},classList:{toggle(){}}})
@@ -17,12 +17,21 @@ function launch(db) {
    Device:{load:k=>db[k]||'',save:(k,v)=>{db[k]=v;return true},online:()=>false,theme(){},locate(){},signal(){}},
    addEventListener(){},setTimeout(){},setInterval(){},clearTimeout(){},clearInterval(){},window:null}
  c.window=c;vm.createContext(c)
- for(const name of ['hydro','water','core','plan','journal','map','app']){
+ for(const name of ['hydro','water','core','plan','journal',...(withAtlas?['atlas']:[]),'map','app']){
   vm.runInContext(fs.readFileSync('app/assets/'+name+'.js','utf8'),c)
  }
  const click=action=>events.click({target:{closest:()=>({dataset:{action}})}})
  return {c,el,events,click}
 }
+test('A damaged optional atlas must not lock users out of their plan and Vltava',async()=>{
+ const db={state:JSON.stringify({plan:[{river:'Vltava',from:'Domov',to:'Cíl',stops:[]}]})}
+ const {el,click}=launch(db,true)
+ await new Promise(resolve=>setImmediate(resolve))
+ assert.match(el('main').innerHTML,/Domov/)
+ click('nav-map')
+ assert.match(el('main').innerHTML,/Vltava · jih/)
+ assert.doesNotMatch(el('main').innerHTML,/a-canvas/)
+})
 test('Feedback inside a dialog has its own area, leaving form controls uncovered', async()=>{
  const {el,click}=launch({})
  await new Promise(resolve=>setImmediate(resolve))

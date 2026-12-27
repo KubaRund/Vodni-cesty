@@ -34,6 +34,7 @@ public final class MainActivity extends Activity implements LocationListener {
     private static final String ORIGIN="https://appassets.androidplatform.net/";
     private final ExecutorService pool=Executors.newFixedThreadPool(3);
     private final Set<String> pending=Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
+    private final Map<String,String> links=new HashMap<>();
     private final Map<String,String> profiles=new HashMap<>();
     private WebView web;
     private FrameLayout root;
@@ -45,6 +46,15 @@ public final class MainActivity extends Activity implements LocationListener {
 
     @Override public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
+        try {
+            JSONArray sources=new JSONArray(read(getAssets().open("links.json"),500000));
+            for(int i=0;i<sources.length();i++){
+                String url=sources.getString(i);
+                Uri u=Uri.parse(url);
+                if("https".equals(u.getScheme())&&u.getHost()!=null&&u.getUserInfo()==null)
+                    links.put("ohre-"+i,url);
+            }
+        } catch(Exception e) { message("Odkazy na zdroje nejsou dostupné."); }
         try {
             JSONArray rows=new JSONArray(read(getAssets().open("stations.json"),500000));
             for(int i=0;i<rows.length();i++){
@@ -85,10 +95,10 @@ public final class MainActivity extends Activity implements LocationListener {
                 String url=req.getUrl().toString();
                 if(url.startsWith(ORIGIN)) {
                     String name=url.substring(ORIGIN.length());
-                    if(name.matches("[a-z0-9_-]+\\.(js|css|html|json)")) try {
-                        String type=name.endsWith(".js")?"application/javascript":name.endsWith(".json")?"application/json":
+                    if(name.matches("[a-z0-9_-]+\\.(js|css|html|json)|p[0-9]+\\.jpg")) try {
+                        String type=name.endsWith(".jpg")?"image/jpeg":name.endsWith(".js")?"application/javascript":name.endsWith(".json")?"application/json":
                             name.endsWith(".css")?"text/css":"text/html";
-                        return new WebResourceResponse(type,"UTF-8",getAssets().open(name));
+                        return new WebResourceResponse(type,name.endsWith(".jpg")?null:"UTF-8",getAssets().open(name));
                     }catch(IOException ignored){}
                 }
                 return new WebResourceResponse("text/plain","UTF-8",403,"Blocked",null,new ByteArrayInputStream(new byte[0]));
@@ -172,7 +182,7 @@ public final class MainActivity extends Activity implements LocationListener {
             return true;
         }
         @JavascriptInterface public void source(String key){
-            String url=null;
+            String url=links.get(key);
             if("cc".equals(key))url="https://creativecommons.org/licenses/by/4.0/";
             if("hydro".equals(key))url="https://opendata.chmi.cz/hydrology/now/";
             if("geo".equals(key))url="https://atom.cuzk.cz/api/responses/CZ-00025712-CUZK_HY-P.jsonld";
